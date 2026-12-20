@@ -12,7 +12,7 @@ public class Banco{
                 return conta;
             }
         }
-        return null;
+        throw new ContaNaoEncontradaException(numero);
     }
 
     public Banco(String nome){
