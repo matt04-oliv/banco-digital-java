@@ -28,6 +28,8 @@ public class Menu {
         System.out.println("3 - Sacar");
         System.out.println("4 - Transferir");
         System.out.println("5 - Listar contas");
+        System.out.println("6 - Consultar contas");
+        System.out.println("7 - Aplicar rendimento nas poupanças");
         System.out.println("0 - Sair");
     }
 
@@ -40,6 +42,7 @@ public class Menu {
                 case 4 -> transferir();
                 case 5 -> banco.listarContas();
                 case 6 -> consultarConta();
+                case 7 -> aplicarRendimento();
                 case 0 -> {}
 
                 default -> System.out.println("Opção inválida!");
@@ -101,6 +104,13 @@ public class Menu {
         System.out.println("Transferência concluída!");
     }
 
+    private void aplicarRendimento(){
+        int taxa = lerInt("Insira a taxa em porcentagem: ".replace("%", ""));
+
+        int conversao = taxa / 100;
+
+        banco.aplicarRendimentoPoupancas(conversao);
+    }
 
     private String lerTexto(String mensagem){
         System.out.print(mensagem);

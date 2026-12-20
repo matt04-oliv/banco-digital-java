@@ -39,4 +39,14 @@ public class Banco{
         return total;
     }
 
+    public void aplicarRendimentoPoupancas(double taxa) {
+    for (Conta conta : contas) {
+        if (conta instanceof ContaPoupanca poupanca) {
+            poupanca.aplicarRendimento(taxa);
+        }
+    }
+}
+
+
+
 }

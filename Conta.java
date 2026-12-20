@@ -8,6 +8,10 @@ private int numero;
 private double saldo;
 private Cliente cliente;
 
+protected double getSaldoDisponivel(){
+    return saldo;
+}
+
 
 public Conta(Cliente cliente){
     numero = sequencial++;
@@ -19,19 +23,17 @@ public Conta(Cliente cliente){
 
 @Override
 public void depositar(double valor){
-    validadeValorPositivo(valor);
+    validarValorPositivo(valor);
     saldo += valor;
 }
 
 
 @Override
 public void sacar(double valor) {
-    validadeValorPositivo(valor);
-    if (valor > saldo) {
-        throw new SaldoInsuficienteException(saldo, valor);
-    } {
-        saldo -= valor;
-    }
+    validarValorPositivo(valor);
+    if (valor > getSaldoDisponivel()) {
+        throw new SaldoInsuficienteException(getSaldoDisponivel(), valor);
+    } saldo -= valor;
 }
 
 @Override
@@ -40,7 +42,7 @@ public void transferir(double valor, IConta contaDestino){
     contaDestino.depositar(valor);
 }
 
-private void validadeValorPositivo(double valor){
+private void validarValorPositivo(double valor){
     if (valor <= 0){
         throw new ValorInvalidoException(valor);
     }
@@ -68,7 +70,7 @@ protected void imprimirInfosComuns() {
         System.out.println("Titular: " + cliente.getNome());
         System.out.println("Agência: " + agencia);
         System.out.println("Número: " + numero);
-        System.out.println("Saldo: " + saldo);
+        System.out.printf("Saldo: R$ %.2f%n", saldo);
     }
 
 
