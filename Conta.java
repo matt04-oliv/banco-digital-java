@@ -19,31 +19,30 @@ public Conta(Cliente cliente){
 
 @Override
 public void depositar(double valor){
-    if (valor <= 0) {
-        throw new ValorInvalidoException(valor);
-    }{
-        saldo += valor;
-    }
+    validadeValorPositivo(valor);
+    saldo += valor;
 }
 
 
 @Override
 public void sacar(double valor) {
+    validadeValorPositivo(valor);
     if (valor > saldo) {
         throw new SaldoInsuficienteException(saldo, valor);
+    } {
+        saldo -= valor;
     }
-    saldo -= valor;
 }
 
 @Override
 public void transferir(double valor, IConta contaDestino){
-    if (valor < saldo) {
-        throw new SaldoInsuficienteException(saldo, valor);
-    } else if(valor <= 0){
+    sacar(valor);
+    contaDestino.depositar(valor);
+}
+
+private void validadeValorPositivo(double valor){
+    if (valor <= 0){
         throw new ValorInvalidoException(valor);
-    } {
-        sacar(valor);
-        contaDestino.depositar(valor);
     }
 }
 
