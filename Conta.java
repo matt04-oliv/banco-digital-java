@@ -10,8 +10,8 @@ private Cliente cliente;
 
 
 public Conta(Cliente cliente){
-    agencia = agencia + AGENCIA_PADRAO;
     numero = sequencial++;
+    this.agencia = AGENCIA_PADRAO;
 
     this.cliente = cliente;
 
@@ -26,19 +26,28 @@ public void depositar(double valor){
     }
 }
 
+private boolean temSaldoPara(double valor){
+    return valor > 0 && valor <= saldo;
+}
+
 @Override
 public void sacar(double valor){
-    if (valor > saldo) {
-        System.out.println("Erro! Valor de saque precisa ser menor ao valor de saldo");
-    } else{
+    if (temSaldoPara(valor)) {
         saldo -= valor;
+    }
+    else{
+        System.out.println("Saque inválido");
     }
 }
 
 @Override
 public void transferir(double valor, IConta contaDestino){
-    sacar(valor);
-    depositar(valor);
+    if (temSaldoPara(valor)) {
+        sacar(valor);
+        contaDestino.depositar(valor);
+    } else{
+        System.out.println("Transferência não realizada");
+    }
 }
 
 
