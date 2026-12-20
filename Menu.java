@@ -105,11 +105,9 @@ public class Menu {
     }
 
     private void aplicarRendimento(){
-        int taxa = lerInt("Insira a taxa em porcentagem: ".replace("%", ""));
-
-        int conversao = taxa / 100;
-
-        banco.aplicarRendimentoPoupancas(conversao);
+        double taxaEmPorcentagem = lerDouble("Taxa de rendimento (%): ");
+        banco.aplicarRendimentoPoupancas(taxaEmPorcentagem / 100);
+        System.out.println("Rendimento aplicado!");
     }
 
     private String lerTexto(String mensagem){

@@ -9,7 +9,9 @@ public void aplicarRendimento(double taxa){
             throw new ValorInvalidoException(taxa);
         }
         double rendimento = getSaldo() * taxa;
-            depositar(rendimento);
+            if (rendimento > 0) {
+                depositar(rendimento);
+            }      
     } 
 
 

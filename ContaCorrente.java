@@ -6,17 +6,18 @@ public class ContaCorrente extends Conta{
         super(cliente);
     }
 
-    private double getSaldoDisponivel(double saldo){
-        return getSaldo();
-    }
+@Override
+protected  double getSaldoDisponivel(){
+    return getSaldo() + LIMITE_CHEQUE_ESPECIAL;
+}
 
 
 @Override
 public void imprimirExtrato(){
     System.out.println("=== EXTRATO CONTA CORRENTE ===");
     imprimirInfosComuns();
-    System.out.println(LIMITE_CHEQUE_ESPECIAL);
-    getSaldoDisponivel();
+    System.out.printf("Limite cheque especial: R$ %.2f%n", LIMITE_CHEQUE_ESPECIAL);
+    System.out.printf("Disponível para saque: R$ %.2f%n", getSaldoDisponivel());
 }
 
 }
